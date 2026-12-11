@@ -70,6 +70,18 @@ assert(item("consumables").value == "ready" and item("consumables").state == "go
     .. tostring(item("consumables").value))
 for _, fr in ipairs(W.frames) do fr:_fire("READY_CHECK") end
 assert(#warned == 1, "no warning when all is there")
+-- a ready check at the summoning stone: a raid group outside the instance
+raid, buffs[3] = false, { name = "Rallying Cry", spellId = 22888, expirationTime = GetTime() + 4000 }
+function IsInRaid() return true end
+for _, fr in ipairs(W.frames) do fr:_fire("PLAYER_ENTERING_WORLD") end
+for _, fr in ipairs(W.frames) do fr:_fire("READY_CHECK") end
+assert(warned[2] == "Hearth: no flask", "ready check in a raid group outside: " .. tostring(warned[2]))
+function IsInRaid() return false end
+for _, fr in ipairs(W.frames) do fr:_fire("READY_CHECK") end
+assert(#warned == 2, "no warning outside a raid group")
+buffs[3] = { name = "Supreme Power", spellId = 17628, expirationTime = GetTime() + 5000 }
+raid = true
+for _, fr in ipairs(W.frames) do fr:_fire("PLAYER_ENTERING_WORLD") end
 bagItems[12662], bagItems[20520] = 0, 1
 for _, t in ipairs(W.tickers) do t() end
 assert(item("consumables").value == "1 runes" and item("consumables").state == "warn", "low on runes: "

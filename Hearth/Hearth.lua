@@ -300,7 +300,7 @@ end
 local function readyCheck()
     if char.kitWarn == false or not (state.missing and #state.missing > 0) then return end
     local _, kind = instance()
-    if kind ~= "raid" then return end
+    if kind ~= "raid" and not (IsInRaid and IsInRaid()) then return end   -- in a raid, or a raid group outside (the stone)
     local msg = "Hearth: no " .. table.concat(state.missing, ", ")
     if RaidNotice_AddMessage and RaidWarningFrame and ChatTypeInfo then
         RaidNotice_AddMessage(RaidWarningFrame, msg, ChatTypeInfo.RAID_WARNING)

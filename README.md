@@ -26,8 +26,8 @@ the raid kit, line by line; each world buff with its time; mail senders; latency
 What your character should bring to a raid, by class. Everyone: a flask and a food buff. Warlocks and Mages also: Greater
 Arcane Elixir, a Mageblood or Owl elixir, a weapon oil or stone, and in the bags Major Spellblasting Potions, Major
 Mana Potions and Demonic or Dark Runes (3 each); Warlocks also Elixir of Shadow Power and 10 Soul Shards. Forever's own
-elixirs are recognised by asking the game which buff the item gives. At a ready check in a raid, anything missing
-shows as a raid warning. Switch each check off, or set your own minimum, per character on Hearth's settings page.
+elixirs are recognised by asking the game which buff the item gives. At a ready check in a raid group (inside or at
+the stone), anything missing shows as a raid warning. Switch each check off, or set your own minimum, per character on Hearth's settings page.
 
 ## Settings
 
